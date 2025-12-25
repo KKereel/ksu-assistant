@@ -1,0 +1,62 @@
+.map-page h2 {
+  color: var(--ksu-blue);
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 2px solid var(--ksu-blue);
+  border-radius: 20px;
+  background: white;
+  color: var(--ksu-blue);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  background: var(--ksu-light);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--ksu-blue), var(--ksu-purple));
+  color: white;
+  border-color: transparent;
+}
+
+.map-container {
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.places-count {
+  text-align: center;
+  color: #666;
+  font-size: 1.1em;
+  padding: 10px;
+}
+
+.popup-content {
+  padding: 5px;
+}
+
+.popup-content strong {
+  color: var(--ksu-blue);
+  font-size: 1.1em;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.popup-content p {
+  margin: 3px 0;
+  color: #666;
+}

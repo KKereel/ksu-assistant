@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: ksu-assistant
+  
+  # H2 Database для разработки
+  datasource:
+    url: jdbc:h2:mem:ksudb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  # Настройки JPA
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  
+  # H2 Console (для просмотра БД в браузере)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # CORS настройки
+  web:
+    cors:
+      allowed-origins: "http://localhost:5173"
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: "*"
+      allow-credentials: true
+
+server:
+  port: 8080
+
+# Логирование
+logging:
+  level:
+    com.ksu.assistant: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# Настройки парсера расписания
+ksu:
+  schedule:
+    url: "https://www.ksu.edu.ru/raspisanie"
+    cache-duration: 3600 # секунды
+
+---
+# Production профиль (PostgreSQL)
+spring:
+  config:
+    activate:
+      on-profile: prod
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ksu_assistant
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  h2:
+    console:
+      enabled: false
